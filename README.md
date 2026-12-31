@@ -1,8 +1,8 @@
-# EdtitAtlas #
+# EditAtlas #
 
-Version : 0.17 (Beta)
+Version : 1.0.0
 
-NodeAtlas Version minimale : 2.0.8
+NodeAtlas : 3.0.2
 
 **For an international version of this README.md, [see below](#international-version).**
 
@@ -12,23 +12,23 @@ NodeAtlas Version minimale : 2.0.8
 
 EditAtlas est un exemple d'édition de contenu sans Back-office avec [NodeAtlas](https://node-atlas.js.org/). Facile à intégrer, facile à éditer ! Il permet :
 
- 1. L'édition de n'importe quel texte, groupe de balise HTML ou attribut de balise dans la source cliente.
+ 1. L'édition de n'importe quel texte, groupe de balises HTML ou attribut de balise dans la source cliente.
 
  2. L'édition avec rendu caractère par caractère du résultat final en temps réel partout où la phrase est logée dans la page.
 
- 3. Répercution de toutes les modifications sur toutes les pages déjà ouvertes dans les navigateurs des utilisateurs sans rechargement de celles-ci.
+ 3. La répercussion de toutes les modifications sur toutes les pages déjà ouvertes dans les navigateurs des utilisateurs sans rechargement de celles-ci.
 
- 4. Modification du texte depuis la source serveur (désactive les features 2 et 3).
+ 4. La modification du texte depuis la source serveur (désactive les fonctionnalités 2 et 3).
 
- 5. Jouer des fonctions après modification pour re-rendre en temps réel le résultat (active la feature 4 et ré-active 2 et 3).
+ 5. De jouer des fonctions après modification pour re-rendre en temps réel le résultat (active la fonctionnalité 4 et réactive 2 et 3).
 
  6. D'empiler et de déplacer vos zones d'édition dans une fenêtre pour toujours voir votre rendu.
 
- 7. De passer en mode plein fichier pour éditer des valeurs non visible dans la page courante.
+ 7. De passer en mode plein fichier pour éditer des valeurs non visibles dans la page courante.
 
-Vous pouvez télécharger ce repository en vu de le tester ou de l'intégrer à l'un de vos projets [NodeAtlas](https://node-atlas.js.org/) ou node.js. Ce mécanisme est actuellement utilisé sur [BookAtlas](https://github.com/MachinisteWeb/BookAtlas/).
+Vous pouvez télécharger ce dépôt en vue de le tester ou de l'intégrer à l'un de vos projets [NodeAtlas](https://node-atlas.js.org/) ou Node.js. Ce mécanisme est actuellement utilisé sur [BookAtlas](https://github.com/MachinisteWeb/BookAtlas/).
 
-Un exemple live de ce repository est testable à [https://www.lesieur.name/edit-atlas/](https://www.lesieur.name/edit-atlas/). *La seule différence avec le code de ce repository est que l'enregistrement dans les fichiers de variation de l'exemple live a été inhibé pour qu'en rechargeant votre page, vous récupériez le contenu de test.*
+Un exemple live de ce dépôt est testable à [https://www.lesieur.name/edit-atlas/](https://www.lesieur.name/edit-atlas/). *La seule différence avec le code de ce dépôt est que l'enregistrement dans les fichiers de variation de l'exemple live a été inhibé pour qu'en rechargeant votre page, vous récupériez le contenu de test.*
 
 
 
@@ -36,26 +36,27 @@ Un exemple live de ce repository est testable à [https://www.lesieur.name/edit-
 
 ### Valeur par valeur ###
 
-Prenez le focus d'une page en cliquant bien dans la zone d'affichage et appuyé sur « ctrl + s » pour mettre en surbrillance toutes les zones de texte convenue comme éditable. Cliquez sur un élément pour le récupérer dans la fenêtre d'édition.
+Prenez le focus d'une page en cliquant bien dans la zone d'affichage et appuyez sur « ctrl + s » pour mettre en surbrillance toutes les zones de texte convenues comme éditables. Cliquez sur un élément pour le récupérer dans la fenêtre d'édition.
 
-### Par groupe de valeur ###
+### Par groupe de valeurs ###
 
-Prenez le focus comme précédemment et maintenez les touches « ctrl + s » enfoncées. Les zones en surbrillance éditable seront ajoutable au clique dans la fenêtre d'édition tant que vous n'aurez pas relachez « ctrl + s ».
+Prenez le focus comme précédemment et maintenez les touches « ctrl + s » enfoncées. Les zones en surbrillance éditables seront ajoutables au clic dans la fenêtre d'édition tant que vous n'aurez pas relâché « ctrl + s ».
 
 ### Toutes les valeurs ###
 
-Réaliser l'étape une sur une quelconque valeur puis dans la fenêtre d'édition de contenu cliquez sur « Contenu complet ». Vous aurez alors le contenu complet du fichier `common` au site et `specific` à cette page disponible à l'édition.
+Réalisez l'étape une sur une quelconque valeur puis, dans la fenêtre d'édition de contenu, cliquez sur « Contenu complet ». Vous aurez alors le contenu complet du fichier `common` commun au site et `specific` à cette page disponible à l'édition.
 
 
 
 ## Comment ça marche ? ##
 
-[NodeAtlas](https://node-atlas.js.org/) possède deux types de fichier de variation vous permettant pour un template donné d'injecter du contenu différent :
+[NodeAtlas](https://node-atlas.js.org/) possède deux types de fichiers de variation vous permettant, pour un template donné, d'injecter du contenu différent :
 
 - un fichier « common » à tous les templates et
 - des fichiers « specific » par template.
 
 Cela est très pratique pour produire une même page de maquette HTML plusieurs fois ou pour créer des sites multilingues.
+
 
 
 ### Sans édition, en standard ###
@@ -106,7 +107,7 @@ ainsi que dans un fichier spécifique `index.json` ces variables :
 }
 ```
 
-nous sommes capable de les afficher dans le template `index.htm` comme ceci :
+nous sommes capables de les afficher dans le template `index.htm` comme ceci :
 
 ```html
 <?- common.text ?>
@@ -168,31 +169,31 @@ Vous obtiendrez alors la sortie suivante dans la source HTML :
 
 On peut alors s'apercevoir que :
 
-- La fonction `eh` (raccourci de `editHtml` qui fonctionne aussi) génère une `div` supplémentaire encadrant votre rendu. C'est une édition de type `block` pour éditer de large frange de HTML.
-- Le fonction `et` (raccourci de `editText` qui fonctionne aussi) génère un `span` supplémentaire encadrant votre rendu. C'est une édition de type `inline` pour éditer des phrases, des titres, des menus, etc. tout élément ne contenant pas de balise de type `block`.
-- Le fonction `ea` (raccourci de `editAttr` qui fonctionne aussi) génère des attributs supplémentaires dans la balise, mais ne créér pas de balise encadrante. Cela est réservé pour l'édition de lien, de titre, d'image ou même de classe, etc.
+- La fonction `eh` (raccourci de `editHtml` qui fonctionne aussi) génère une `div` supplémentaire encadrant votre rendu. C'est une édition de type `block` pour éditer de larges franges de HTML.
+- La fonction `et` (raccourci de `editText` qui fonctionne aussi) génère un `span` supplémentaire encadrant votre rendu. C'est une édition de type `inline` pour éditer des phrases, des titres, des menus, etc., tout élément ne contenant pas de balise de type `block`.
+- La fonction `ea` (raccourci de `editAttr` qui fonctionne aussi) génère des attributs supplémentaires dans la balise, mais ne crée pas de balise encadrante. Cela est réservé pour l'édition de lien, de titre, d'image ou même de classe, etc.
 
 On remarque également que :
 
-- Pour `editHtml`, `editText` et `editAttr`, on ne passe plus la variable mais l'objet contenant la variable. On passe en premier argument de fonction la valeur à afficher/modifier et en second le fichier json dans lequel la modification va être enregistrée.
+- Pour `editHtml`, `editText` et `editAttr`, on ne passe plus la variable mais l'objet contenant la variable. On passe en premier argument de fonction la valeur à afficher/modifier et en second le fichier JSON dans lequel la modification va être enregistrée.
 
-**Dès lors, nos valeurs sont cliquables après avoir appuyé sur les touches `ctrl + s` et éditable dans la fenêtre d'édition. Maintenir `ctrl + s` permet d'en éditer plusieurs à la fois.**
+**Dès lors, nos valeurs sont cliquables après avoir appuyé sur les touches `ctrl + s` et éditables dans la fenêtre d'édition. Maintenir `ctrl + s` permet d'en éditer plusieurs à la fois.**
 
 
 
-### Gestion de droit d'édition / ne plus spécifier de fichier d'enregistrement ###
+### Gestion des droits d'édition / ne plus spécifier de fichier d'enregistrement ###
 
-En imaginant que dans votre controlleur commun vous précisiez ceci :
+En imaginant que dans votre contrôleur commun vous précisiez ceci :
 
 ```js
 exports.changeVariations = function (next, locals, request) {
     var session = request.session;
 
-    // Création de variable à false.
+    // Création de variables à false.
     locals.fs = false;
     locals.fc = false;
 
-    // Si l'utilisateur à le droit, on lui permet d'éditer les fichiers.
+    // Si l'utilisateur a le droit, on lui permet d'éditer les fichiers.
     if (session.hasPermissionForEdit) {
         // Le fichier spécifique utilisé pour générer cette vue.
         locals.fs = ((locals.languageCode) ? locals.languageCode + "/": "") + locals.routeParameters.variation;
@@ -204,7 +205,7 @@ exports.changeVariations = function (next, locals, request) {
 };
 ```
 
-vous pourriez permettre de controller dans quel condition un utilisateur peut ou ne peut pas éditer le texte. Une implémentation similaire tourne dans [BookAtlas](https://github.com/MachinisteWeb/BookAtlas/).
+vous pourriez permettre de contrôler dans quelles conditions un utilisateur peut ou ne peut pas éditer le texte. Une implémentation similaire tourne dans [BookAtlas](https://github.com/MachinisteWeb/BookAtlas/).
 
 Ainsi le code précédent pourrait s'écrire comme ci-après avec l'injection des variables `fs` et `fc` :
 
@@ -220,18 +221,18 @@ Ainsi le code précédent pourrait s'écrire comme ci-après avec l'injection de
 </a>
 ```
 
-Dans ce cas:
+Dans ce cas :
 
-- si l'utilisateur en a le droit, `fs` et `fc` fournissent les noms des fichiers, et l'édition est possible mais
+- si l'utilisateur en a le droit, `fs` et `fc` fournissent les noms des fichiers, et l'édition est possible ;
 - si l'utilisateur n'en a pas le droit, `fs` et `fc` valent `false` et l'édition n'est pas permise.
 
-*Note : il est également nécéssaire dans la partie Back-end d'interdire l'enregistrement dans le fichier json au cas ou un utilisateur bidouillerais le code client.*
+*Note : il est également nécessaire, dans la partie Back-end, d'interdire l'enregistrement dans le fichier JSON au cas où un utilisateur bidouillerait le code client.*
 
 
 
 ### Cas spécifique ###
 
-Les balises tel que `<option>` ne peuvent pas contenir de balise enfant. Aussi il est impossible d'injecter une valeur comme ceci via `editText` (`et`) :
+Les balises telles que `<option>` ne peuvent pas contenir de balise enfant. Aussi, il est impossible d'injecter une valeur comme ceci via `editText` (`et`) :
 
 ```html
 <select
@@ -243,7 +244,7 @@ Les balises tel que `<option>` ne peuvent pas contenir de balise enfant. Aussi i
 </select>
 ```
 
-La solution est de remplacer le contenu et le chevron fermant de se type de balise par la fonction `editAttr` (`ea`) avec comme troisième paramètre la valeur `$text`. Afin de garder l'auto-coloration de votre éditeur intact, je vous conseil de fermer la balise comme dans l'exemple ci après.
+La solution est de remplacer le contenu et le chevron fermant de ce type de balise par la fonction `editAttr` (`ea`) avec comme troisième paramètre la valeur `$text`. Afin de garder l'auto-coloration de votre éditeur intacte, je vous conseille de fermer la balise comme dans l'exemple ci-après.
 
 ```html
 <select
@@ -269,7 +270,7 @@ Imaginons la valeur suivante dans le fichier de variations communes :
 }
 ```
 
-Cette valeur est interceptée côté controller comme ceci :
+Cette valeur est interceptée côté contrôleur comme ceci :
 
 *common.js*
 
@@ -280,7 +281,7 @@ exports.changeVariations = function (next, locals) {
 	// Renvoi des informations sur un article à partir d'une valeur dans l'url.
 	article = website.getArticle(/* Valeur dans l'url */);
 
-	// Si l'article à un titre, alors on modifie la valeur de variations « titleArticle ».
+	// Si l'article a un titre, alors on modifie la valeur de variations « titleArticle ».
 	if (article.title) {
 		locals.titleArticle = article.title;
 	}
@@ -289,7 +290,7 @@ exports.changeVariations = function (next, locals) {
 };
 ```
 
-Ci-bien que le rendu de ceci :
+Si bien que le rendu de ceci :
 
 *index.htm*
 
@@ -309,7 +310,7 @@ mais le titre de l'article :
 Comment faire entendre raison à un sourd ?
 ```
 
-Si je demande à éditer cette valeur, j'aurai dans mon champ d'édition la valeur de la source HTML « Comment faire entendre raison à un sourd ? » au lieu d'avoir la valeur « Cet article n'a pas de titre ». Par conséquent si j'enregistre, je viendrai écraser la valeur originale dans le fichier de variation par le titre de l'article... pas terrible.
+Si je demande à éditer cette valeur, j'aurai dans mon champ d'édition la valeur de la source HTML « Comment faire entendre raison à un sourd ? » au lieu d'avoir la valeur « Cet article n'a pas de titre ». Par conséquent, si j'enregistre, je viendrai écraser la valeur originale dans le fichier de variation par le titre de l'article... pas terrible.
 
 Ce qu'il faut, ce n'est pas la source du fichier HTML mais la source du JSON. Pour la réclamer directement depuis le serveur, il faut ajouter un nouveau paramètre.
 
@@ -319,9 +320,9 @@ Ce qu'il faut, ce n'est pas la source du fichier HTML mais la source du JSON. Po
 <?- et(common, ['articleTitle',fc,true]) ?>
 ```
 
-Ainsi la valeur éditer sera bien « Cet article n'a pas de titre ». Le revert de la médaille c'est que vous ne verrez pas vos modifications en direct, elles ne seront pas non plus répercuté sur les pages déjà ouvertes.
+Ainsi, la valeur éditée sera bien « Cet article n'a pas de titre ». Le revers de la médaille, c'est que vous ne verrez pas vos modifications en direct ; elles ne seront pas non plus répercutées sur les pages déjà ouvertes.
 
-Vous pouvez faire de même avec les variables spécifiques bien entendu.
+Vous pouvez faire de même avec les variables spécifiques, bien entendu.
 
 Vous pouvez également faire de même pour les modifications `editText`, `editHtml` et `editAttr` :
 
@@ -361,7 +362,7 @@ Ce qui affiche dans la source de votre page côté client :
 <pre class=\"prettyprint linenums\"><code class=\"lang-html\">var test = 'Hello World';</code></pre>
 ```
 
-Cependant, une fois les fichiers JavaScript client exécuté, ce qu'il y a dans la source ne ressemble plus à cela mais à cela :
+Cependant, une fois les fichiers JavaScript client exécutés, ce qu'il y a dans la source ne ressemble plus à cela mais à cela :
 
 ```html
 <pre class="prettyprint linenums prettyprinted">
@@ -379,9 +380,9 @@ Cependant, une fois les fichiers JavaScript client exécuté, ce qu'il y a dans 
 </pre>
 ```
 
-car vous utilisez `prettify.js` pour rendre votre code jolie.
+car vous utilisez `prettify.js` pour rendre votre code joli.
 
-Si je demande à éditer cette valeur, j'aurai dans mon champ d'édition la valeur de la source HTML modifiée par `prettify.js` au lieu d'avoir la valeur du serveur. Par conséquent si j'enregistre, je viendrais écraser la valeur originale dans le fichier de variation par le nouveau code... toujours pas terrible.
+Si je demande à éditer cette valeur, j'aurai dans mon champ d'édition la valeur de la source HTML modifiée par `prettify.js` au lieu d'avoir la valeur du serveur. Par conséquent, si j'enregistre, je viendrai écraser la valeur originale dans le fichier de variation par le nouveau code... toujours pas terrible.
 
 On a vu plus haut que
 
@@ -393,13 +394,13 @@ On a vu plus haut que
 
 irait chercher la valeur d'origine du serveur... mais ne modifierait pas le rendu en live.
 
-Et bien, au lieu de passer `true`, passez plutôt du code JavaScript qui sera exécuté après chaque modification pour rendre le résultat en temps réel !
+Eh bien, au lieu de passer `true`, passez plutôt du code JavaScript qui sera exécuté après chaque modification pour rendre le résultat en temps réel !
 
 ```html
 <?- et(common, ['code',fc,'prettyPrint()']) ?>
 ```
 
-Ainsi à chaque modification, `prettify.js` sera rappeler et coloriera la nouvelle valeur insérée dans le DOM. Une fois validée, ce même processus ce répercutera sur l'ensemble des fenêtres ouvertes dans tous les autres navigateurs.
+Ainsi, à chaque modification, `prettify.js` sera rappelé et coloriera la nouvelle valeur insérée dans le DOM. Une fois validée, ce même processus se répercutera sur l'ensemble des fenêtres ouvertes dans tous les autres navigateurs.
 
 Vous pouvez toujours faire de même avec les variables spécifiques.
 
@@ -415,35 +416,34 @@ Vous pouvez également faire de même pour les modifications `editText`, `editHt
 
 
 
-### Manipulation de DOM et posibilité d'édition ###
+### Manipulation du DOM et possibilité d'édition ###
 
 #### Après un retour AJAX/Websocket ####
 
-Les balises sensées être éditables ne le sont pas si elles sont arrivées après l'appel de `website.editAtlas()`. Pour les rendre éditables, il suffit d'exécuter en retour AJAX/Websocket la fonction `website.targetDataEditAtlas()`.
+Les balises censées être éditables ne le sont pas si elles sont arrivées après l'appel de `website.editAtlas()`. Pour les rendre éditables, il suffit d'exécuter en retour AJAX/Websocket la fonction `website.targetDataEditAtlas()`.
 
 #### Après duplication d'une balise éditable (ou plusieurs) ####
 
-En dupliquant un élément HTML éditable ou contenant des éléments éditables qui étaient présent dans le DOM lors de l'appel de `website.editAtlas()` ou de `website.targetDataEditAtlas()`, vous perdrez la possibilité d'éditer le clone. Pour le rendre éditable comme l'original, il faut tout d'abord le nettoyer avec `website.cleanDataEditAtlas($objetANettoyer)` pour nettoyer l'objet lui même et/ou tous ses éléments fils avant de l'injecter dans le DOM. Une fois fait, il ne vous reste qu'à exécuter la fonction `website.targetDataEditAtlas()`.
-
+En dupliquant un élément HTML éditable ou contenant des éléments éditables qui étaient présents dans le DOM lors de l'appel de `website.editAtlas()` ou de `website.targetDataEditAtlas()`, vous perdrez la possibilité d'éditer le clone. Pour le rendre éditable comme l'original, il faut tout d'abord le nettoyer avec `website.cleanDataEditAtlas($objetANettoyer)` pour nettoyer l'objet lui-même et/ou tous ses éléments fils avant de l'injecter dans le DOM. Une fois fait, il ne vous reste qu'à exécuter la fonction `website.targetDataEditAtlas()`.
 
 
 
 
 ## Intégrer EditAtlas à votre site NodeAtlas ##
 
-Malgré le nombre de fichier dans cet exemple, le coeur même utile d'EditAtlas pour vos propres sites node.js avec [NodeAtlas](https://node-atlas.js.org/) tient dans quelques fichiers.
+Malgré le nombre de fichiers dans cet exemple, le cœur même utile d'EditAtlas pour vos propres sites Node.js avec [NodeAtlas](https://node-atlas.js.org/) tient dans quelques fichiers.
 
 
 
-### Configuration minimal ###
+### Configuration minimale ###
 
-Il vous faudra, pour faire fonctionner EditAtlas, activer le fichier de variations communes via `variation`. Il vous faudra également activer la partie Back-end avec `controllersRelativePath` avec le modules node.js `socket.io`. Ce repository en donne un parfait exemple.
+Il vous faudra, pour faire fonctionner EditAtlas, activer le fichier de variations communes via `variation`. Il vous faudra également activer la partie Back-end avec `controllersRelativePath` et le module Node.js `socket.io`. Ce dépôt en donne un parfait exemple.
 
 
 
 ### Interface HTML ###
 
-Il va faloir poser sur tous les templates contenant les fonctions d'édition `editHtml`, `editText` et `editAttr` l'inclusion suivante (normalement juste avant la fermeture de la balise `body`, avant vos balises scripts `script`) :
+Il va falloir poser, sur tous les templates contenant les fonctions d'édition `editHtml`, `editText` et `editAttr`, l'inclusion suivante (normalement juste avant la fermeture de la balise `body`, avant vos balises `script`) :
 
 ```html
 <? include partials/edit-atlas.htm ?>
@@ -451,7 +451,7 @@ Il va faloir poser sur tous les templates contenant les fonctions d'édition `ed
 
 
 
-### Phrase dans l'interface ###
+### Phrases dans l'interface ###
 
 L'interface elle-même est éditable et son contenu est à placer dans le fichier de variations communes :
 
@@ -466,7 +466,7 @@ L'interface elle-même est éditable et son contenu est à placer dans le fichie
         "dockRight": "⇥",
         "anchor": "<ins>⚓</ins><del>X</del>",
         "cancelUpdate": "Annuler",
-        "sourceInfo": "Cette valeur provenant du serveur, un rechargement de page peut-être nécessaire.",
+        "sourceInfo": "Cette valeur provenant du serveur, un rechargement de page peut être nécessaire.",
         "title": "Zone d'édition de contenu",
         "next": "Continuer avant d'envoyer",
         "submit": "Modifier"
@@ -487,27 +487,27 @@ Il va falloir, pour habiller votre fenêtre d'édition et mettre en surbrillance
 
 
 
-### Intéraction JavaScript ###
+### Interaction JavaScript ###
 
-Pour permettre l'ouverture de votre popup il va falloir injecter le script suivant :
+Pour permettre l'ouverture de votre popup, il va falloir injecter le script suivant :
 
 ```html
 <script type="text/javascript" src="javascripts/edit-atlas.js"></script>
 ```
 
-et lancer la fonction suivante dans votre JavaScript controlleur de page :
+et lancer la fonction suivante dans votre JavaScript contrôleur de page :
 
 ```js
 website.editAtlas();
 ```
 
-*Note: est actuellement dépendant de jQuery.*
+*Note : est actuellement dépendant de jQuery.*
 
 
 
 ### Enregistrement côté serveur ###
 
-Enfin, en vu d'enregistrer vos valeurs dans votre fichier de variation, il va falloir faire appel à deux fonctions dans votre controlleur commun.
+Enfin, en vue d'enregistrer vos valeurs dans votre fichier de variation, il va falloir faire appel à deux fonctions dans votre contrôleur commun.
 
 - Pour enregistrer les valeurs et les répercuter à toutes les fenêtres ouvertes à l'intérieur de `io.sockets.on('connection', function (socket) { ... })` :
 
@@ -534,12 +534,11 @@ exports.changeVariations = function (next, locals) {
 
 #### Dernières choses à faire ####
 
-- Vous devez lancer le JavaScript client quand le DOM est prèt avec
+- Vous devez lancer le JavaScript client quand le DOM est prêt avec
 
    ```js
 website.editAtlas();
 ```
-
 
 
 
@@ -562,15 +561,14 @@ et le webconfig suivant :
 }
 ```
 
-*Note*: S'il n'y a pas de quatrième paramètre, les paramètres seront bien enregistrées.
-
+*Note* : S'il n'y a pas de quatrième paramètre, les valeurs seront bien enregistrées.
 
 
 
 
 ## Désactiver la partie Front ##
 
-Il est possible de ne pas générer les balises utilisées pour permettre au système l'édition temps réel. Le mécanisme ne fonctionnera plus mais cela est très utile pour manager les textes dans sa version de création avec un serveur local, et de s'en passer pour la version générée avec `--generate` et destinée à l'envoi extérieur.
+Il est possible de ne pas générer les balises utilisées pour permettre au système l'édition en temps réel. Le mécanisme ne fonctionnera plus, mais cela est très utile pour manager les textes dans sa version de création avec un serveur local, et de s'en passer pour la version générée avec `--generate` et destinée à l'envoi extérieur.
 
 ```js
 variations = website.components.editAtlas.setFilters(variations, NA, NA.webconfig._activateFront);
@@ -596,17 +594,16 @@ et le webconfig pour la version de génération (utilisant `--generate`) suivant
 }
 ```
 
-*Note*: S'il n'y a pas de troisième paramètre, les balises supplémentaires seront générées.
-
+*Note* : S'il n'y a pas de troisième paramètre, les balises supplémentaires seront générées.
 
 
 
 
 ## Utilisation avec ComponentAtlas ##
 
-Il est également possible d'éditer des valeurs dans les composants utilisés par [ComponentAtlas](https://github.com/MachinisteWeb/ComponentAtlas) grâce à la variable exposée `path`. Il faut pour exposer cette variable aux composants inclus dans les composants la passer en troisième paramètre `includeComponents('componentsPlaceholder', component, path)`.
+Il est également possible d'éditer des valeurs dans les composants utilisés par [ComponentAtlas](https://github.com/MachinisteWeb/ComponentAtlas) grâce à la variable exposée `path`. Il faut, pour exposer cette variable aux composants inclus dans les composants, la passer en troisième paramètre `includeComponents('componentsPlaceholder', component, path)`.
 
-Pour éditer un composant provenant du fichier `specific` c'est comme suit :
+Pour éditer un composant provenant du fichier `specific`, c'est comme suit :
 
 ```html
 <?- et(specific, [path + 'title', fs]) ?>
@@ -614,7 +611,7 @@ Pour éditer un composant provenant du fichier `specific` c'est comme suit :
 <?- ea(specific, [path + 'href', fs, 'href']) ?>
 ```
 
-Pour éditer un composant provenant du fichier `common` c'est comme suit :
+Pour éditer un composant provenant du fichier `common`, c'est comme suit :
 
 ```html
 <?- et(common, [path + 'title', fc]) ?>
@@ -630,44 +627,57 @@ Enfin, si votre composant peut provenir, en fonction des cas, du fichier `specif
 <?- ea(eval(component.variations), [path + 'href', eval(component.file), 'href']) ?>
 ```
 
-En alimentant vos variables `variations` et `file` au même endroit que par exemple le `mainTag` (En savoir plus sur le [repository de ComponentAtlas](https://github.com/MachinisteWeb/ComponentAtlas)).
+En alimentant vos variables `variations` et `file` au même endroit que, par exemple, le `mainTag` (en savoir plus sur le [dépôt de ComponentAtlas](https://github.com/MachinisteWeb/ComponentAtlas)).
 
 
 
+## Lancer le site en local ##
 
-## Lancer ce repository en local ##
+Pour lancer le site en local, installez les dépendances du projet. NodeAtlas 3.0.2 est déclaré dans `package.json` :
 
-Pour faire tourner le site en local, il vous faudra installer [NodeAtlas](https://node-atlas.js.org/) sur votre poste de développement.
-
-Déplacez vous ensuite dans le dossier :
-
-
-```
-\> cd </path/to/blog>
+```bash
+npm install
 ```
 
-et utilisez la commande :
+Puis lancez le serveur de développement :
 
+```bash
+node server.na
 ```
-\> node </path/to/>node-atlas/ --browse
+
+Cette commande démarre NodeAtlas avec `webconfig.json`.
+
+Le site est accessible à l'adresse suivante :
+
+- *http://localhost:7774/edit-atlas/*
+
+NodeAtlas 3.0.2 nécessite Node.js `^20.19.0`, `^22.13.0` ou `>= 24`.
+
+
+
+## Mêmes fichiers, configuration différente ##
+
+Vous pouvez lancer ce projet avec un autre fichier de configuration.
+
+Depuis la racine du dépôt :
+
+```bash
+npm start
 ```
 
-ou lancez `server.na` en double cliquant dessus :
-- en expliquant à votre OS que les fichiers `.na` sont lancé par défaut par `node`,
-- en ayant installé `node-atlas` via `npm install -g node-atlas`
-- en étant sur que votre variable d'environnement `NODE_PATH` pointe bien sur le dossier des `node_modules` globaux.
+Cette commande exécute `www.lesieur.name.edit.na`, qui démarre NodeAtlas avec `webconfig.production.json`.
 
-Le site sera accessible ici :
+Vous pouvez aussi viser un autre webconfig, par exemple `webconfig.production.json` :
 
-- *http://localhost:7777/*
-
-
+```bash
+npx node-atlas --webconfig webconfig.production.json
+```
 
 
 
 ## Exemple en ligne ##
 
-Vous pouvez voir fonctionner ce repository à l'adresse : [https://www.lesieur.name/edit-atlas/](https://www.lesieur.name/edit-atlas/).
+Vous pouvez voir fonctionner ce dépôt à l'adresse : [https://www.lesieur.name/edit-atlas/](https://www.lesieur.name/edit-atlas/).
 
 
 -----
@@ -675,59 +685,64 @@ Vous pouvez voir fonctionner ce repository à l'adresse : [https://www.lesieur.n
 
 ## International Version ##
 
+Version: 1.0.0
+
+NodeAtlas: 3.0.2
+
 ### Overview ###
 
-EditAtlas is an example for content filling without Back-office with [NodeAtlas](https://www.npmjs.com/package/node-atlas). Easy to implement, and easy to use ! It designs for:
+EditAtlas is an example of content editing without a Back-office, with [NodeAtlas](https://node-atlas.js.org/english/). Easy to integrate, easy to edit! It allows:
 
- 1. The publication of any text, HTML tag group or tag attribute in the client source.
+ 1. Editing any text, HTML tag group, or tag attribute in the client source.
 
- 2. The edition change character by character in real time anywhere the phrase is displayed in the page.
+ 2. Editing with a character-by-character render of the final result in real time wherever the phrase is placed on the page.
 
- 3. Update of all changes on every page already open in users' browsers without reloading them.
+ 3. Propagating all changes to every page already open in users' browsers without reloading them.
 
- 4. Changing the text from the source server (disable features 2 and 3).
+ 4. Changing the text from the server source (disables features 2 and 3).
 
- 5. Run functions after modification to re-render in real time the result (active features 4 and re-active 2 and 3).
+ 5. Running functions after a modification to re-render the result in real time (enables feature 4 and re-enables 2 and 3).
 
- 6. Stack and move your edit area in the popup window to keep an eye on the rendering behind.
+ 6. Stacking and moving your edit areas in a window so you can always see your render.
 
- 7. Pass to full file mode to edit non visible value in the current page.
+ 7. Switching to full-file mode to edit values that are not visible on the current page.
 
-You can download this repository to test it or integrate it with any of your [NodeAtlas](https://node-atlas.js.org/) on node.js projects. This mechanism is currently used on [BookAtlas](https://github.com/MachinisteWeb/BookAtlas/).
+You can download this repository to test it or to integrate it into one of your [NodeAtlas](https://node-atlas.js.org/english/) or Node.js projects. This mechanism is currently used on [BookAtlas](https://github.com/MachinisteWeb/BookAtlas/).
 
-A live example of this repository is testable at [https://www.lesieur.name/edit-atlas/](https://www.lesieur.name/edit-atlas/). *The only difference with the code of this repository is: the save in the variation files was inhibited. If you reload your page, you get back the test content.*
+A live example of this repository can be tested at [https://www.lesieur.name/edit-atlas/](https://www.lesieur.name/edit-atlas/). *The only difference from the code in this repository is that saving to the variation files of the live example has been disabled so that, when you reload your page, you get the test content back.*
 
 
 
-### Using ###
+### Usage ###
 
 #### Value by value ####
 
-Focus page with your mouse on the page and push both « ctrl + s » buttons on you keyboard to highlight all text area that it are editable. Click on one of this element to edit it in the edit frame.
+Focus a page by clicking inside the display area and press « ctrl + s » to highlight every text area agreed to be editable. Click an element to bring it into the edit window.
 
 #### By group of values ####
 
-Focus page with your mouse on the page and hold on both « ctrl + s » buttons. All area that it are editable will be added to edit frame if you click on it until your not hold on « ctrl + s ».
+Focus as before and hold the « ctrl + s » keys down. Highlighted editable areas can be added to the edit window on click as long as you have not released « ctrl + s ».
 
 #### All values ####
 
-Execute the first step on any value and in the edit frame click on « Complet Content ». You will be able to change the complete content of `common` file and `specific` file for this page.
+Complete step one on any value, then, in the content edit window, click « Contenu complet ». You will then have the full content of the `common` file shared by the site and of the `specific` file for this page available for editing.
 
 
 
-### How does it work ###
+### How does it work? ###
 
-[NodeAtlas](https://node-atlas.js.org/) has two types of variation files allowing you to inject different content for a given template:
+[NodeAtlas](https://node-atlas.js.org/english/) has two types of variation files that allow you, for a given template, to inject different content:
 
-- a "common" file used by all templates and
-- a "specific" file for each template.
+- a "common" file for all templates and
+- "specific" files per template.
 
-This is useful to produce a model of the same HTML page multiple times or to create multilingual sites.
+This is very convenient for producing the same HTML mockup page several times or for creating multilingual sites.
 
 
-#### Without edit, in built-in ####
 
- In a typical environment, with a configuration like this:
+#### Without editing, as standard ####
+
+In a standard context, with a configuration like this:
 
 ```js
 {
@@ -743,37 +758,37 @@ This is useful to produce a model of the same HTML page multiple times or to cre
 }
 ```
 
-and putting in the common `common.json` variation file these variables:
+and by placing these variables in the common `common.json` variation file:
 
 *common.json*
 
 ```js
 {
-	"text": "<p>A text into common.</p>",
+	"text": "<p>A text in common.</p>",
 	"liens": [{
 		"url": "./",
-		"description": "The title of link into common.",
-		"content": "The content of link into common."
+		"description": "The link title in common.",
+		"content": "The link content in common."
 	}]
 }
 ```
 
-and also into this variables into a specific `index.json` file:
+as well as these variables in a specific `index.json` file:
 
 *index.json*
 
 ```js
 {
-	"texts": ["<p>A text into specific.</p>"],
+	"texts": ["<p>A text in specific.</p>"],
 	"lien": {
 		"url": "./",
-		"description": "The title of link into specific.",
-		"content": "The content of link into specific."
+		"description": "The link title in specific.",
+		"content": "The link content in specific."
 	}
 }
 ```
 
-we are able to display them in the template `index.htm` like this:
+we are able to display them in the `index.htm` template like this:
 
 ```html
 <?- common.text ?>
@@ -787,25 +802,25 @@ we are able to display them in the template `index.htm` like this:
 </a>
 ```
 
-and source code available in your browser at the following address: `http://localhost/` will be :
+and the source code available in your browser for the address `http://localhost/` will be:
 
 ```html
-<p>A text into specific.</p>
-<a href="./" title="The title of link into common.">
-	The content of link into common.
+<p>A text in common.</p>
+<a href="./" title="The link title in common.">
+	The link content in common.
 </a>
 
-<p>A text into specific.</p>
-<a href="./" title="The title of link into specific.">
-	The content of link into specific.
+<p>A text in specific.</p>
+<a href="./" title="The link title in specific.">
+	The link content in specific.
 </a>
 ```
 
 
 
-#### Editable content in the fly ####
+#### Editable content on the fly ####
 
-By changing the code above to this:
+By transforming the previous code into this:
 
 ```html
 <?- eh(common, ['text','common.json']) ?>
@@ -822,44 +837,44 @@ By changing the code above to this:
 You will then get the following output in the HTML source:
 
 ```html
-<div *attributs...*><p>A text into common.</p></div>
-<a *attributs...* href="./" title="The title of link into common.">
-	<span *attributs...*>The content of link into common.</span>
+<div *attributes...*><p>A text in common.</p></div>
+<a *attributes...* href="./" title="The link title in common.">
+	<span *attributes...*>The link content in common.</span>
 </a>
 
-<div *attributs...*><p>A text into specific.</p></div>
-<a href="./" title="The title of link into specific.">
-	<span *attributs...*>The content of link into specific.</span>
+<div *attributes...*><p>A text in specific.</p></div>
+<a href="./" title="The link title in specific.">
+	<span *attributes...*>The link content in specific.</span>
 </a>
 ```
 
 We can then see that:
 
-- The `eh` function (shortcut of `editHtml`) generate an additional `div` wrapping your render. It an `block` area used for edit HTML text.
-- The `et` function (shohtcut of `editText`) generate an additional `span` wrapping your render. It an `inline` area used for edit phrases, titles, menus, etc. All element we not contain a `block` type markup.
-- The `ea` function (shohtcut of `editAttr`)  generate an additional attributes into the markup, but do not create a wrapping markup. This is useful for link edition, titles, images, or class, etc.
+- The `eh` function (shortcut for `editHtml`, which also works) generates an extra `div` wrapping your render. This is a `block` type edit for editing large stretches of HTML.
+- The `et` function (shortcut for `editText`, which also works) generates an extra `span` wrapping your render. This is an `inline` type edit for editing sentences, titles, menus, etc., any element that does not contain a `block` type tag.
+- The `ea` function (shortcut for `editAttr`, which also works) generates extra attributes in the tag, but does not create a wrapping tag. This is reserved for editing a link, a title, an image, or even a class, etc.
 
-We also note that:
+We also notice that:
 
-- For `editHtml`, `editText` and `editAttr`, it does not pass the variable but the object containing the variable. The value we pass in first is to view/edit and the second parameters is the json file in which the change will be registered.
+- For `editHtml`, `editText`, and `editAttr`, we no longer pass the variable but the object containing the variable. We pass as the first function argument the value to display/modify and as the second the JSON file in which the modification will be saved.
 
-**Therefore, our values ​​are clickable after push `ctrl + s` keys and editable in the edit window. Hold `ctrl + s` allow you to edit many value in same time.****
+**From then on, our values are clickable after pressing the `ctrl + s` keys and editable in the edit window. Holding `ctrl + s` lets you edit several of them at once.**
 
 
 
-#### Management of publishing right / not specify saving file ####
+#### Managing edit rights / no longer specifying a save file ####
 
-Imagining that your common controller you to specify this:
+Imagining that in your common controller you specify this:
 
 ```js
 exports.changeVariations = function (next, locals, request) {
     var session = request.session;
 
-    // Create variable and setted them to false.
+    // Create variables set to false.
     locals.fs = false;
     locals.fc = false;
 
-    // If the user are the right, we allowed edit files.
+    // If the user has the right, we allow them to edit the files.
     if (session.hasPermissionForEdit) {
         // The specific file used to generate this view.
         locals.fs = ((locals.languageCode) ? locals.languageCode + "/": "") + locals.routeParameters.variation;
@@ -871,9 +886,9 @@ exports.changeVariations = function (next, locals, request) {
 };
 ```
 
-you could to check if a user can or can not edit the text. Similar implementation run in [BookAtlas](https://github.com/MachinisteWeb/BookAtlas/).
+you could control under which conditions a user can or cannot edit the text. A similar implementation runs in [BookAtlas](https://github.com/MachinisteWeb/BookAtlas/).
 
-So the above code could be written as following injection with variable `fs` and `fc`:
+Thus the previous code could be written as follows with the injection of the `fs` and `fc` variables:
 
 ```html
 <?- eh(common, ['text',fc]) ?>
@@ -889,48 +904,44 @@ So the above code could be written as following injection with variable `fs` and
 
 In this case:
 
-- if the user has the right, `fs` and `fc` provide the names of the files, and editing is possible but
-- if the user has not the right, `fs` and `fc` are setted to `false` and edit is not allowed.
+- if the user has the right, `fs` and `fc` provide the file names, and editing is possible;
+- if the user does not have the right, `fs` and `fc` are `false` and editing is not allowed.
 
-* Note: it is also necessary in the Back-end part to avoid registration in the json for security.*
+*Note: it is also necessary, in the Back-end part, to forbid saving to the JSON file in case a user tampers with the client code.*
 
 
 
-### Special Case ###
+#### Special case ####
 
-Markup like `<option>` cannot contain child markup. It's also imposible to inject a value with `editText` (`et`) function :
+Tags such as `<option>` cannot contain a child tag. Therefore, it is impossible to inject a value like this via `editText` (`et`):
 
 ```html
-<select name="country"
-	data-val="true"
-	data-rule-required="true"
-	data-msg-required="<?- ... ?>">
-	<option value=""><?- et(specific, ['country.label', fs]) ?></option>
-	<? for (var i = 0; i < specific.country.list.length; i++) { ?>
-		<option value="<? ... ?>"><?- et(specific, ['country.list[' + i + '].text', fs]) ?></option>
+<select
+	name="country">
+	<option value=""><?- et(specific, ['fields.country.label', fs]) ?></option>
+	<? for (var i = 0; i < specific.fields.country.list.length; i++) { ?>
+		<option value="<? ... ?>"><?- et(specific, ['fields.country.list[' + i + '].text', fs]) ?></option>
 	<? } ?>
 </select>
 ```
 
-The solution is to remplace the content and the close bracket by `editAttr` (`ea`) function with the third parameter the value `$text`. For keep safe auto-coloration of editor, is also recommanded to adopt the syntax below.
+The solution is to replace the content and the closing chevron of this type of tag with the `editAttr` (`ea`) function, with the value `$text` as the third parameter. In order to keep your editor's syntax highlighting intact, I advise you to close the tag as in the example below.
 
 ```html
-<select name="country"
-	data-val="true"
-	data-rule-required="true"
-	data-msg-required="<?- ... ?>">
-	<option value=""<?- ea(specific, ['country.label', fs, '$text']) + "</option" ?>>
-	<? for (var i = 0; i < specific.country.list.length; i++) { ?>
-		<option value="<?- ... ?>"<?- ea(specific, ['country.list[' + i + '].text', fs, '$text']) + "</option" ?>>
+<select
+	name="country">
+	<option value=""<?- ea(specific, ['fields.country.label', fs, '$text']) + "</option" ?>>
+	<? for (var i = 0; i < specific.fields.country.list.length; i++) { ?>
+		<option value="<?- ... ?>"<?- ea(specific, ['fields.country.list[' + i + '].text', fs, '$text']) + "</option" ?>>
 	<? } ?>
 </select>
 ```
 
 
 
-#### Edit from the source on server ####
+#### Modification from the server source ####
 
-Consider the following value in the common variations of file:
+Let us imagine the following value in the common variations file:
 
 *common.json*
 
@@ -940,7 +951,7 @@ Consider the following value in the common variations of file:
 }
 ```
 
-This value is intercepted in controller-side like this:
+This value is intercepted on the controller side like this:
 
 *common.js*
 
@@ -948,10 +959,10 @@ This value is intercepted in controller-side like this:
 exports.changeVariations = function (next, locals) {
 	var article;
 
-	// Re sending information on an article from a value in the url.
-	article = website.getArticle(/* Value into url */);
+	// Return information about an article from a value in the url.
+	article = website.getArticle(/* Value in the url */);
 
-	// If the article has a title, then change the value of variations "titleArticle".
+	// If the article has a title, then we change the variations value "titleArticle".
 	if (article.title) {
 		locals.titleArticle = article.title;
 	}
@@ -960,7 +971,7 @@ exports.changeVariations = function (next, locals) {
 };
 ```
 
-and it means this:
+So that the render of this:
 
 *index.htm*
 
@@ -968,7 +979,7 @@ and it means this:
 <?- et(common, ['articleTitle',fs]) ?>
 ```
 
-is not that it is into the variation file:
+is not what was in the variation file:
 
 ```html
 This article has no title
@@ -977,12 +988,12 @@ This article has no title
 but the article title:
 
 ```html
-This is really a bird ?
+How to make a deaf person listen to reason?
 ```
 
-If I ask to edit a value, I will have in my edit field of the HTML source "This is really a bird ?" in place of "This article has no title". So if I save, I will erase the original value in the variation file by the article title... not so good.
+If I ask to edit this value, I will have in my edit field the HTML source value "How to make a deaf person listen to reason?" instead of the value "This article has no title". Consequently, if I save, I will overwrite the original value in the variation file with the article title... not great.
 
-What we want, it's not the HTML source but the JSON source. For request it directly from the server, it's necessary to add following new parameter:
+What is needed is not the HTML file source but the JSON source. To request it directly from the server, a new parameter must be added.
 
 *index.htm*
 
@@ -990,11 +1001,11 @@ What we want, it's not the HTML source but the JSON source. For request it direc
 <?- et(common, ['articleTitle',fc,true]) ?>
 ```
 
-And the edit value will be "This article has no title". But the side effect it's you will not see modification in real time. This modification will not change the page already open in others' user browsers.
+Thus, the edited value will indeed be "This article has no title". The flip side is that you will not see your modifications live; they will not be propagated to already open pages either.
 
-You could make same thing with specific variation, of course.
+You can do the same with specific variables, of course.
 
-You could also make the same modifications with `editText`, `editHtml` et `editAttr`:
+You can also do the same for `editText`, `editHtml`, and `editAttr` modifications:
 
 *index.htm*
 
@@ -1006,11 +1017,11 @@ You could also make the same modifications with `editText`, `editHtml` et `editA
 
 
 
-#### Execute callback in real time ####
+#### Running functions in real time ####
 
-Consider the following value in the common variation:
+Let us now imagine that you have the following value in the common variations file:
 
-*common.js*
+*common.json*
 
 ```js
 {
@@ -1018,7 +1029,7 @@ Consider the following value in the common variation:
 }
 ```
 
-and you inject this value on the render page:
+and that you drop this value onto your render page:
 
 *index.htm*
 
@@ -1026,13 +1037,13 @@ and you inject this value on the render page:
 <?- eh(common, ['code',fc]) ?>
 ```
 
-That display in the source page, in client side:
+Which displays in the source of your page on the client side:
 
 ```html
 <pre class=\"prettyprint linenums\"><code class=\"lang-html\">var test = 'Hello World';</code></pre>
 ```
 
-The point is, after execution of JavaScript client files, the source change and look like this:
+However, once the client JavaScript files have run, what is in the source no longer looks like that but like this:
 
 ```html
 <pre class="prettyprint linenums prettyprinted">
@@ -1050,11 +1061,11 @@ The point is, after execution of JavaScript client files, the source change and 
 </pre>
 ```
 
-because `prettify.js` is used to pretiffy code.
+because you use `prettify.js` to make your code look nice.
 
-If I ask to edit this value, I will in my edit field the HTML source value modified by `prettify.js` in place of server value. And if I save, I will erased the original value in the variation file with new code... not so good too.
+If I ask to edit this value, I will have in my edit field the HTML source value modified by `prettify.js` instead of the server value. Consequently, if I save, I will overwrite the original value in the variation file with the new code... still not great.
 
-We are see above this
+We saw above that
 
 *index.htm*
 
@@ -1062,19 +1073,19 @@ We are see above this
 <?- et(common, ['code',fc,true]) ?>
 ```
 
-will find value into original JSON file... but not allow real time modification.
+would fetch the original server value... but would not modify the live render.
 
-So, in place of `true` in third parameter, use a JavaScript function into a string to render modifications in real time !
+Well, instead of passing `true`, pass JavaScript code that will run after each modification to render the result in real time!
 
 ```html
 <?- et(common, ['code',fc,'prettyPrint()']) ?>
 ```
 
-With that method, each modification `prettify.js` will be call to color the new value insert into the DOM. Once validated, the same process will be execute on all the windows open in all other browsers.
+Thus, on each modification, `prettify.js` will be called again and will color the new value inserted into the DOM. Once validated, this same process will propagate to every open window in all other browsers.
 
 You can still do the same with specific variables.
 
-You can also do the same for changes `editText`, `editHtml` and `editAttr`:
+You can also do the same for `editText`, `editHtml`, and `editAttr` modifications:
 
 *index.htm*
 
@@ -1086,35 +1097,34 @@ You can also do the same for changes `editText`, `editHtml` and `editAttr`:
 
 
 
-#### DOM manipulation and editing posibility ####
+#### DOM manipulation and editing capability ####
 
-##### After an AJAX/Websocket call #####
+##### After an AJAX/Websocket response #####
 
-The HTML tags are not editable if they insert into DOM after calling of `website.editAtlas()`. To make them editable, just run back AJAX/Websocket the `website.targetDataEditAtlas()` function.
+Tags that are supposed to be editable are not if they arrived after the call to `website.editAtlas()`. To make them editable, simply run the `website.targetDataEditAtlas()` function in the AJAX/Websocket response.
 
-##### After cloning of editable markup (or multiple) #####
+##### After duplicating an editable tag (or several) #####
 
-In cloning an editable HTML tag or containing editable elements that were present in the DOM when calling `website.editAtlas()` or ` website.targetDataEditAtlas()` , you will lose the ability to edit the clone. To make it editable as the original, it must first be cleaned with `website.cleanDataEditAtlas($objectToClean) ` to clean the object itself and / or its sons before injecting elements in the DOM. Once done, just run the `website.targetDataEditAtlas()` function.
-
-
+By duplicating an editable HTML element, or one containing editable elements that were present in the DOM when `website.editAtlas()` or `website.targetDataEditAtlas()` was called, you will lose the ability to edit the clone. To make it editable like the original, you must first clean it with `website.cleanDataEditAtlas($objectToClean)` to clean the object itself and/or all its child elements before injecting it into the DOM. Once that is done, you only need to run the `website.targetDataEditAtlas()` function.
 
 
 
-### Embed EditAtlas to your NodeAtlas website ###
 
-Despite the number of file in this example, the EditAtlas core useful for your own websites with node.js [NodeAtlas](https://node-atlas.js.org/) is in some files.
+### Integrate EditAtlas into your NodeAtlas website ###
 
-
-
-#### Minimum Requirement ####
-
-You will need to run EditAtlas, activate common variations file via `variation`. You also need to activate the Back-end part with `controllersRelativePath` with node.js modules `socket.io`. This repository gives a perfect example.
+Despite the number of files in this example, the useful core of EditAtlas for your own Node.js sites with [NodeAtlas](https://node-atlas.js.org/english/) fits in a few files.
 
 
 
-#### HTML Interface ####
+#### Minimum configuration ####
 
-On all templates containing `editHtml`, `editText` and `editAttr` editing functions the following inclusion (usually just before the closing of the `body` tag before your `script` scripts tags):
+To make EditAtlas work, you will need to enable the common variations file via `variation`. You will also need to enable the Back-end part with `controllersRelativePath` and the Node.js `socket.io` module. This repository gives a perfect example.
+
+
+
+#### HTML interface ####
+
+You will need to place, on every template containing the `editHtml`, `editText`, and `editAttr` editing functions, the following inclusion (normally just before the closing `body` tag, before your `script` tags):
 
 ```html
 <? include partials/edit-atlas.htm ?>
@@ -1122,9 +1132,9 @@ On all templates containing `editHtml`, `editText` and `editAttr` editing functi
 
 
 
-#### Sentences into interface ####
+#### Interface phrases ####
 
-The interface itself is editable and its content is to place in the common variations of file:
+The interface itself is editable and its content is to be placed in the common variations file:
 
 ```js
 {
@@ -1137,10 +1147,10 @@ The interface itself is editable and its content is to place in the common varia
         "dockRight": "⇥",
         "anchor": "<ins>⚓</ins><del>X</del>",
         "cancelUpdate": "Cancel",
-        "sourceInfo": "This value come from server, a page reloading is maybe necessary.",
-        "title": "Editing Content Area",
-        "next": "Continue before validation",
-        "submit": "Update"
+        "sourceInfo": "This value comes from the server, a page reload may be necessary.",
+        "title": "Content editing area",
+        "next": "Continue before sending",
+        "submit": "Modify"
     },
     ...
 }
@@ -1148,9 +1158,9 @@ The interface itself is editable and its content is to place in the common varia
 
 
 
-#### CSS design ####
+#### CSS styling ####
 
-We'll have to dress up your editing window and highlight the editable items by holding "Ctrl + Alt + E", inject the following CSS:
+You will need, to style your edit window and highlight editable elements by holding « Ctrl + Alt + E », to inject the following CSS stylesheet:
 
 ```html
 <link rel="stylesheet" type="text/css" href="stylesheets/edit-atlas.css" />
@@ -1158,35 +1168,35 @@ We'll have to dress up your editing window and highlight the editable items by h
 
 
 
-#### Interaction JavaScript ####
+#### JavaScript interaction ####
 
-To allow the opening of your popup, you will have to inject the following script:
+To allow your popup to open, you will need to inject the following script:
 
 ```html
 <script type="text/javascript" src="javascripts/edit-atlas.js"></script>
 ```
 
-and run the following JavaScript function in your controller page:
+and run the following function in your page controller JavaScript:
 
 ```js
 website.editAtlas();
 ```
 
-*Note: est actuellement dépendant de jQuery.*
+*Note: currently depends on jQuery.*
 
 
 
-#### Saving in server side ####
+#### Saving on the server side ####
 
-Finally, for save your values ​​in your variation file, we will have to use two common functions in your controller.
+Finally, in order to save your values in your variation file, you will need to call two functions in your common controller.
 
-- To save the values ​​and pass them all open windows within `io.sockets.on('connection', function (socket) { ... })`:
+- To save the values and propagate them to every open window inside `io.sockets.on('connection', function (socket) { ... })`:
 
    ```js
     require('./modules/edit-atlas').sockets(socket, NA, true);
 ```
 
-- Add in common `changeVariations` controller fonction the paths to your variations and editing functions :
+- Add, in the common controller function `changeVariations`, the paths to your variations and the editing functions:
 
    ```js
 exports.changeVariations = function (next, locals) {
@@ -1203,9 +1213,9 @@ exports.changeVariations = function (next, locals) {
 
 
 
-#### Last thing to do ####
+##### Last things to do #####
 
-- You must start the front JavaScript when the DOM is ready with
+- You must start the client JavaScript when the DOM is ready with
 
    ```js
 website.editAtlas();
@@ -1214,16 +1224,15 @@ website.editAtlas();
 
 
 
+### Demo Mode ###
 
-## Demo Mode ##
-
-It's possible to desactivated record into variations files but conserve update propagation in real time in current opened windows. It's demo mode. For example with the following code :
+It is possible to disable saving to the variation files while still propagating changes to every open page. This is demonstration mode. For example with the following code:
 
 ```js
 website.components.editAtlas.sockets(socket, NA, true, NA.webconfig._modeDemo);
 ```
 
-and this webconfig :
+and the following webconfig:
 
 ```js
 {
@@ -1233,21 +1242,20 @@ and this webconfig :
 }
 ```
 
-*Note*: Without fourth parameter, variations are recorded.
+*Note*: If there is no fourth parameter, the values will indeed be saved.
 
 
 
 
+### Disable the Front part ###
 
-## Desactivate the Front part ##
-
-It's possible to not generate extra markup required for EditAtlas functionality. It's useful for managing two versions : for example a real time version with mechanism and a `--generate` version without mechanism.
+It is possible not to generate the tags used to allow the system to edit in real time. The mechanism will no longer work, but this is very useful for managing texts in the creation version with a local server, and for doing without it for the version generated with `--generate` and intended for external delivery.
 
 ```js
 variations = website.components.editAtlas.setFilters(variations, NA, NA.webconfig._activateFront);
 ```
 
-and a webconfig for real-time version :
+and the following webconfig for the server version:
 
 ```js
 {
@@ -1257,7 +1265,7 @@ and a webconfig for real-time version :
 }
 ```
 
-and a webconfig for generated version (with `--generate`) :
+and the following webconfig for the generation version (using `--generate`):
 
 ```js
 {
@@ -1267,17 +1275,16 @@ and a webconfig for generated version (with `--generate`) :
 }
 ```
 
-*Note*: Without third parameter, extra markup will be generated.
+*Note*: If there is no third parameter, the extra tags will be generated.
 
 
 
 
+### Using with ComponentAtlas ###
 
-## Using with ComponentAtlas ##
+It is also possible to edit values in the components used by [ComponentAtlas](https://github.com/MachinisteWeb/ComponentAtlas) thanks to the exposed `path` variable. To expose this variable to components included in components, you must pass it as the third parameter `includeComponents('componentsPlaceholder', component, path)`.
 
-It's also possible to edit values into component used by [ComponentAtlas](https://github.com/MachinisteWeb/ComponentAtlas) thanks to `path` variable. To work with it, it's important to pass it in third parameter `includeComponents('componentsPlaceholder', component, path)`.
-
-To edit a value in component from `specific` file, use that :
+To edit a component coming from the `specific` file, proceed as follows:
 
 ```html
 <?- et(specific, [path + 'title', fs]) ?>
@@ -1285,7 +1292,7 @@ To edit a value in component from `specific` file, use that :
 <?- ea(specific, [path + 'href', fs, 'href']) ?>
 ```
 
-To edit a value in component from `common` file, use that :
+To edit a component coming from the `common` file, proceed as follows:
 
 ```html
 <?- et(common, [path + 'title', fc]) ?>
@@ -1293,7 +1300,7 @@ To edit a value in component from `common` file, use that :
 <?- ea(common, [path + 'href', fc, 'href']) ?>
 ```
 
-Then, if the component variations called from `specific` or `common`, use that :
+Finally, if your component may come, depending on the case, from the `specific` file or from the `common` file, proceed as follows:
 
 ```html
 <?- et(eval(component.variations), [path + 'title', eval(component.file)]) ?>
@@ -1301,42 +1308,54 @@ Then, if the component variations called from `specific` or `common`, use that :
 <?- ea(eval(component.variations), [path + 'href', eval(component.file), 'href']) ?>
 ```
 
-With `variations` and `file` used from same place of `mainTag` (Know more on [ComponentAtlas repository](https://github.com/MachinisteWeb/ComponentAtlas)).
+By feeding your `variations` and `file` variables in the same place as, for example, `mainTag` (learn more on the [ComponentAtlas repository](https://github.com/MachinisteWeb/ComponentAtlas)).
 
 
 
+### Run the website locally ###
 
+To run the website locally, install the project dependencies. NodeAtlas 3.0.2 is declared in `package.json`:
 
-### Run the website in local server ###
-
-To run the website in local, you must install [NodeAtlas](https://node-atlas.js.org/) on your development machine.
-
-Then you move into the folder:
-
-
-```
-\> cd </path/to/edit>
+```bash
+npm install
 ```
 
-and use the command:
+Then start the development server:
 
+```bash
+node server.na
 ```
-\> node </path/to/>node-atlas/ --browse
+
+This command starts NodeAtlas with `webconfig.json`.
+
+The website is available at the following address:
+
+- *http://localhost:7774/edit-atlas/*
+
+NodeAtlas 3.0.2 requires Node.js `^20.19.0`, `^22.13.0`, or `>= 24`.
+
+
+
+### Same files, different configuration ###
+
+You can start this project with another configuration file.
+
+From the repository root:
+
+```bash
+npm start
 ```
 
-or run `server.na` by double clicking and:
-- explaining your OS that .na files are run by default with node,
-- having installed node-atlas via npm install -g node-atlas
-- being on your environment variable NODE_PATH is pointing to the global node_modules folder.
+This command runs `www.lesieur.name.edit.na`, which starts NodeAtlas with `webconfig.production.json`.
 
-The website will be to:
+You can also target another webconfig, for example `webconfig.production.json`:
 
-- *http://localhost:7777/*
-
+```bash
+npx node-atlas --webconfig webconfig.production.json
+```
 
 
 
-
-### Online Example ###
+### Online example ###
 
 You can see this repository running at: [https://www.lesieur.name/edit-atlas/](https://www.lesieur.name/edit-atlas/).
